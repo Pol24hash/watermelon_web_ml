@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Result</title></head>
+  <body>
+    <h2>Result</h2>
+
+    {% if error %}
+      <p style="color:red;">Error: {{ error }}</p>
+      {% if filename is defined %}<p>File: {{ filename }}</p>{% endif %}
+      {% if image_url is defined %}<img src="{{ image_url }}" style="max-width:420px;height:auto;">{% endif %}
+      <a href="/">Back</a>
+    {% else %}
+      <p>File: {{ filename }}</p>
+      <p>Stage A model used: {{ stageA_choice }}</p>
+      <p>Stage B model used: {{ stageB_choice }}</p>
+
+      {% if image_url is defined %}
+        <img src="{{ image_url }}" style="max-width:420px;height:auto;">
+      {% endif %}
+
+      {% if result is defined and result %}
+        {% if result.is_watermelon %}
+          <p>Stage A: Watermelon</p>
+          <p>Stage B: {{ result.ripeness }}</p>
+        {% else %}
+          <p>Stage A: Not watermelon</p>
+          <p>Stage B: (skipped)</p>
+        {% endif %}
+      {% endif %}
+
+      <a href="/">Back</a>
+    {% endif %}
+  </body>
+</html>

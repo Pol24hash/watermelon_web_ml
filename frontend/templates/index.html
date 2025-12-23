@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Watermelon Detector</title></head>
+  <body>
+    <h2>Upload Image</h2>
+
+    <p><a href="/metrics">View Metrics (Validation Set)</a></p>
+
+    <form action="/predict" method="post" enctype="multipart/form-data">
+      <div>
+        <label>Stage A model (Watermelon vs Not):</label>
+        <select name="stageA_model">
+          <option value="svm" selected>SVM</option>
+          <option value="knn">KNN</option>
+          <option value="rf">Random Forest</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Stage B model (Ripe vs Unripe):</label>
+        <select name="stageB_model">
+          <option value="svm" selected>SVM</option>
+          <option value="knn">KNN</option>
+          <option value="rf">Random Forest</option>
+        </select>
+      </div>
+
+      <div>
+        <input type="file" name="image" accept="image/*" required>
+      </div>
+
+      <button type="submit">Predict</button>
+    </form>
+  </body>
+</html>

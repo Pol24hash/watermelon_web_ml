@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Metrics</title></head>
+  <body>
+    <h2>Model Metrics</h2>
+
+    <form action="/metrics" method="get">
+      <div>
+        <label>Stage:</label>
+        <select name="stage">
+          <option value="stageA" {% if stage=="stageA" %}selected{% endif %}>Stage A (Watermelon vs Not)</option>
+          <option value="stageB" {% if stage=="stageB" %}selected{% endif %}>Stage B (Ripe vs Unripe)</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Model:</label>
+        <select name="model">
+          <option value="svm" {% if model=="svm" %}selected{% endif %}>SVM</option>
+          <option value="knn" {% if model=="knn" %}selected{% endif %}>KNN</option>
+          <option value="rf"  {% if model=="rf" %}selected{% endif %}>Random Forest</option>
+        </select>
+      </div>
+
+      <button type="submit">Compute Metrics (VAL set)</button>
+    </form>
+
+    <hr>
+
+    {% if error %}
+      <p style="color:red;">Error: {{ error }}</p>
+      <a href="/">Back</a>
+    {% else %}
+      <h3>{{ title }}</h3>
+
+      <p>Confusion Matrix Counts:</p>
+      <ul>
+        <li>TP: {{ stats.tp }}</li>
+        <li>TN: {{ stats.tn }}</li>
+        <li>FP: {{ stats.fp }}</li>
+        <li>FN: {{ stats.fn }}</li>
+      </ul>
+
+      <p>Scores:</p>
+      <ul>
+        <li>Accuracy: {{ (stats.accuracy*100) | round(2) }}%</li>
+        <li>Precision: {{ (stats.precision*100) | round(2) }}%</li>
+        <li>Recall: {{ (stats.recall*100) | round(2) }}%</li>
+        <li>F1-score: {{ stats.f1_percent | round(2) }}% ({{ stats.f1_interpretation }})</li>
+      </ul>
+
+      <a href="/">Back</a>
+    {% endif %}
+  </body>
+</html>
